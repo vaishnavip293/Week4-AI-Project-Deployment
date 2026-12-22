@@ -1,0 +1,36 @@
+WEEK 4 PROJECT REPORT CONTENT GUIDE
+
+Title: Customer Churn Prediction Web Application
+
+1. Introduction
+Customer churn occurs when customers stop using a company's product or service. This project demonstrates how machine learning can estimate churn risk using customer account and usage information.
+
+2. Objectives
+Prepare a dataset, train and test a classification model, evaluate performance, serialize the model with Joblib, and build a Flask web application with a prediction API.
+
+3. Dataset
+The supplied synthetic CSV contains 650 rows. Input fields are account_age_months, monthly_usage_hours, support_calls, monthly_spend, login_frequency, service_rating and plan_type. The target is churned (0 = likely stay, 1 = churn).
+
+4. Preprocessing
+Numeric features use median imputation and standard scaling. The categorical plan_type field uses most-frequent imputation and one-hot encoding. A ColumnTransformer and Pipeline keep preprocessing inside the training workflow.
+
+5. Model training
+A RandomForestClassifier is trained with 150 trees, maximum depth 10, balanced class weights and random_state 42. The data is split into 80% training and 20% testing with stratification.
+
+6. Evaluation
+The script calculates accuracy, precision, recall, F1-score and a confusion matrix. Run python train_model.py and copy the actual results from outputs/model_evaluation.json into the final report.
+
+7. Model serialization
+Joblib saves the complete preprocessing and classification pipeline to models/churn_model.joblib. Flask loads the saved pipeline for predictions.
+
+8. Application and API
+The Flask form is available at /. The /predict route processes form input. The /api/predict route accepts JSON. The /health route reports whether the model is loaded.
+
+9. Testing
+Test the form, the health endpoint and the JSON prediction endpoint. Confirm that missing input fields produce a clear error.
+
+10. Conclusion and limitations
+The project demonstrates the full workflow from data preparation to deployment. The dataset is synthetic and results are educational only. Real deployment requires representative data, validation, security and monitoring.
+
+11. Future scope
+Use a real approved dataset, compare other algorithms, apply cross-validation, add monitoring and deploy to secure hosting.

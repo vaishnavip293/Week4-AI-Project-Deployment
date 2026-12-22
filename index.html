@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Churn Prediction</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><main><header><p>WEEK 4 MACHINE LEARNING CAPSTONE</p><h1>Customer Churn Prediction</h1><span>Enter customer information to estimate churn risk.</span></header>
+{% if error %}<section class="error">{{ error }}</section>{% endif %}
+{% if result %}<section class="result"><h2>{{ result.label }}</h2><p>Estimated churn probability: {{ result.percent }}%</p></section>{% endif %}
+<form method="post" action="/predict">
+<label>Account age (months)<input name="account_age_months" type="number" value="18" min="1" required></label>
+<label>Monthly usage (hours)<input name="monthly_usage_hours" type="number" step="0.1" value="25" min="0" required></label>
+<label>Support calls<input name="support_calls" type="number" value="4" min="0" required></label>
+<label>Monthly spend<input name="monthly_spend" type="number" step="0.01" value="65" min="0" required></label>
+<label>Login frequency<input name="login_frequency" type="number" value="8" min="0" required></label>
+<label>Service rating (1-5)<input name="service_rating" type="number" value="3" min="1" max="5" required></label>
+<label>Plan type<select name="plan_type"><option>Basic</option><option selected>Standard</option><option>Premium</option></select></label>
+<button>Predict Churn</button></form><p class="note">Academic demonstration using synthetic data only.</p></main></body></html>
